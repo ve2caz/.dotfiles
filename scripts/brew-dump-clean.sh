@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 brew bundle dump --force --tap --formula --cask
 
 # Work-only taps and formulae. Each goes with the description comment Homebrew writes above it.
-work_only='^(tap "atlassian/acli"|brew "atlassian/acli/acli"|brew "awscli"|tap "fwdcloudsec/granted"|brew "fwdcloudsec/granted/granted")'
+work_only='^(tap "atlassian/acli"|brew "atlassian/acli/acli"|brew "awscli"|tap "databricks/tap"|brew "databricks/tap/databricks"|tap "fwdcloudsec/granted"|brew "fwdcloudsec/granted/granted")'
 awk -v work_only="$work_only" '
     /^#/ { held = held $0 "\n"; next }
     $0 ~ work_only { held = ""; next }

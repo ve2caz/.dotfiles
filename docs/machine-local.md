@@ -7,6 +7,7 @@ The repo is public and shared by every machine, so some settings live only on th
 | Git identities, accounts and hosts | `~/.gitconfig`, `~/.gitconfig-<identity>` | `.gitconfig-template`, copied once by `scripts/setup.sh`. See [git-identities.md](git-identities.md) |
 | Which folder uses which gh login | `.envrc` in each identity folder | The example in [git-identities.md](git-identities.md) |
 | Work-only Homebrew packages | Installed on the machine, kept out of `Brewfile` | `scripts/brew-dump-clean.sh` drops them when it regenerates the Brewfile |
+| Work-only agent skills, installed with `skills add -g` | `~/.config/dotfiles/local-skills.txt`: one bash glob of skill names per line, `#` comments. `scripts/install-skills.sh` never removes them and the doctor accepts them | An empty file |
 | Shell aliases and functions | `~/.config/zsh/local.zsh` | The example below |
 | A work-only tool's own settings | A plain file in the tool's folder, for example `~/.config/granted/config` | The tool writes it |
 | `~/.config` folders whose names reveal work, so the doctor accepts them | `~/.config/dotfiles/local-config.txt`, in the format of `scripts/local-config.txt` | An empty file |
