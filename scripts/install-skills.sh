@@ -58,10 +58,23 @@ for line in "${THIRD_PARTY_SKILLS[@]}"; do
     done
 done
 
+# Skills installed on this machine only, such as work tools: never removed or reported. One bash
+# glob per line in ~/.config/dotfiles/local-skills.txt (docs/machine-local.md).
+local_skills="$(sed 's/#.*//; s/[[:space:]]*$//' "$HOME/.config/dotfiles/local-skills.txt" 2>/dev/null | grep . || true)"
+is_local() {
+    local glob
+    while IFS= read -r glob; do
+        # shellcheck disable=SC2053 # $glob is a pattern
+        [ -n "$glob" ] && [[ $1 == $glob ]] && return 0
+    done <<< "$local_skills"
+    return 1
+}
+
 unlisted=""
 if [ -f "$SKILL_LOCK" ]; then
     for name in $(jq -r '.skills | keys[]' "$SKILL_LOCK"); do
-        case "$wanted" in *" $name "*) ;; *) unlisted="$unlisted $name" ;; esac
+        case "$wanted" in *" $name "*) continue ;; esac
+        is_local "$name" || unlisted="$unlisted $name"
     done
 fi
 
