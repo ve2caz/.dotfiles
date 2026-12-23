@@ -1,4 +1,3 @@
-tap "gromgit/brewtils"
 # Cryptography and SSL/TLS Toolkit
 brew "openssl@4"
 # Download with resuming and segmented downloading
@@ -93,6 +92,8 @@ brew "starship"
 brew "stow"
 # Modern and pretty fancy file manager for the terminal
 brew "superfile"
+# Interactive TUI for Homebrew
+brew "taproom"
 # Official tldr client written in Rust
 brew "tlrc"
 # Display directories as trees (with optional color/HTML output)
@@ -109,9 +110,9 @@ brew "yazi"
 brew "yq"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
-# Interactive TUI for Homebrew
-brew "gromgit/brewtils/taproom", trusted: true
+# Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
 # Desktop client for GitHub repositories
 cask "github"
