@@ -1,5 +1,6 @@
 git
 herdr
 hunk
+k9s
 mise
 worktrunk

@@ -31,6 +31,10 @@ herdr/*.sock
 herdr/*.log
 herdr/.plugins.lock
 
+# k9s writes its settings file itself, with absolute home paths in it.
+k9s/config.yaml
+k9s/skins
+
 # Written by the tool itself, every setting at its default.
 glow
 superfile
