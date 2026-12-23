@@ -123,4 +123,4 @@ After changes to zsh startup, `PATH` or mise, run the checks in [.agents/testing
 
 Fixes waiting on another project's release are listed in [.agents/waiting-on.md](.agents/waiting-on.md), each with a check. Before working on a tool listed there, run its check; when it prints `ready`, make the fix and delete the entry.
 
-After deploying, or when something seems off, run `scripts/doctor.sh`. It reports drift between the repo and `$HOME`, and must report no problems.
+After deploying, or when something seems off, run `scripts/doctor.sh`. It reports drift between the repo and `$HOME`, and must report no problems. `scripts/doctor.sh --fix` asks what to do about each finding it can handle; the answers are the user's to give, not an agent's.

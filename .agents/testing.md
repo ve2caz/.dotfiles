@@ -52,3 +52,4 @@ Run it in a terminal: an agent shell sets markers that change what `.zshrc` does
 | zsh init / PATH / mise | `zsh ./scripts/test/test-mise-shims-path.zsh`, then the startup time check |
 | Key bindings, zsh plugins, fzf options, WezTerm or herdr keys | `zsh ./scripts/test/test-keybindings.zsh` |
 | `Brewfile` | `brew bundle check --no-upgrade --verbose` |
+| `scripts/doctor.sh`, or how files are linked | `./scripts/test/test-doctor-fix.sh` |
